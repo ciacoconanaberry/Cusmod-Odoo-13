@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Wizard Form View -->
+        <record model="ir.ui.view" id="rigid_fsrs_config_gsheet_wizard_form">
+            <field name="name">rigid.fsrs.config.gsheet.wizard.form</field>
+            <field name="model">rigid.fsrs.config.gsheet.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group string="Fetch Google Sheet Data">
+                            <field name="config_id" invisible="1"/>
+                            <field name="company_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_fetch_gsheet" string="Fetch &amp; Show Data" type="object" class="btn-primary"/>
+                        <button string="Close" class="btn-secondary" special="cancel"/>
+                    </footer>
+                    <group attrs="{'invisible': [('show_result', '=', False)]}">
+                        <field name="show_result" invisible="1"/>
+                        <field name="column_headers" readonly="1"/>
+                        <field name="result_line_ids" nolabel="1">
+                            <tree>
+                                <field name="col01"/>
+                                <field name="col02"/>
+                                <field name="col03"/>
+                                <field name="col04"/>
+                                <field name="col05"/>
+                                <field name="col06"/>
+                                <field name="col07"/>
+                                <field name="col08"/>
+                                <field name="col09"/>
+                                <field name="col10"/>
+                            </tree>
+                        </field>
+                    </group>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

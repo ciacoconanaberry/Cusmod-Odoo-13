@@ -1,0 +1,56 @@
+<odoo>
+  <data>
+    <!-- Tree view -->
+    <record model="ir.ui.view" id="rigid_fsrs_config_tree_view">
+      <field name="name">rigid.fsrs.config tree</field>
+      <field name="model">rigid.fsrs.config</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="title"/>
+          <field name="url"/>
+          <field name="sheet_name"/>
+          <field name="filter_column"/>
+          <field name="add_column"/>
+          <field name="return_column"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- Form view -->
+    <record model="ir.ui.view" id="rigid_fsrs_config_form_view">
+      <field name="name">rigid.fsrs.config form</field>
+      <field name="model">rigid.fsrs.config</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <group string="Configuration">
+                <field name="title"/>
+                <field name="url"/>
+                <field name="sheet_name"/>
+                <field name="filter_column"/>
+                <field name="add_column"/>
+                <field name="return_column"/>
+              </group>
+            </group>
+            
+            <button name="action_open_gsheet_wizard" string="Read GSheet Data" type="object"/>
+            
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!-- Action window -->
+    <record model="ir.actions.act_window" id="rigid_fsrs_config_action_window">
+      <field name="name">FSRS Config</field>
+      <field name="res_model">rigid.fsrs.config</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem name="Rigid FSRS" id="rigid_fsrs_config_menu_root"/>
+    <menuitem name="Config" id="rigid_fsrs_config_menu_config" parent="rigid_fsrs_config_menu_root"
+              action="rigid_fsrs_config_action_window"/>
+  </data>
+</odoo>

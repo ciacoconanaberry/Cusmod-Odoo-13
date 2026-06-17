@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="sync_onefis.list">
+      <field name="name">sync_onefis list</field>
+      <field name="model">sync_onefis.sync_onefis</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </tree>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="sync_onefis.action_window">
+      <field name="name">sync_onefis window</field>
+      <field name="res_model">sync_onefis.sync_onefis</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="sync_onefis.action_server">
+      <field name="name">sync_onefis server</field>
+      <field name="model_id" ref="model_sync_onefis_sync_onefis"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="sync_onefis" id="sync_onefis.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="sync_onefis.menu_1" parent="sync_onefis.menu_root"/>
+    <menuitem name="Menu 2" id="sync_onefis.menu_2" parent="sync_onefis.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="sync_onefis.menu_1_list" parent="sync_onefis.menu_1"
+              action="sync_onefis.action_window"/>
+    <menuitem name="Server to list" id="sync_onefis" parent="sync_onefis.menu_2"
+              action="sync_onefis.action_server"/>
+-->
+  </data>
+</odoo>

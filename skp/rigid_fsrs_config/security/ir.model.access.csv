@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rigid_fsrs_config,rigid.fsrs.config,model_rigid_fsrs_config,base.group_user,1,1,1,1
+access_rigid_fsrs_config_gsheet_wizard,rigid.fsrs.config.gsheet.wizard,model_rigid_fsrs_config_gsheet_wizard,base.group_user,1,1,1,1
+access_rigid_fsrs_config_gsheet_line,rigid.fsrs.config.gsheet.line,model_rigid_fsrs_config_gsheet_line,base.group_user,1,1,1,1
