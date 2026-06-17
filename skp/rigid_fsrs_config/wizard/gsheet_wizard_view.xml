@@ -19,19 +19,10 @@
                     </footer>
                     <group attrs="{'invisible': [('show_result', '=', False)]}">
                         <field name="show_result" invisible="1"/>
-                        <field name="column_headers" readonly="1"/>
                         <field name="result_line_ids" nolabel="1">
                             <tree>
-                                <field name="col01"/>
-                                <field name="col02"/>
-                                <field name="col03"/>
-                                <field name="col04"/>
-                                <field name="col05"/>
-                                <field name="col06"/>
-                                <field name="col07"/>
-                                <field name="col08"/>
-                                <field name="col09"/>
-                                <field name="col10"/>
+                                <field name="column_name" string="Column"/>
+                                <field name="value" string="Value"/>
                             </tree>
                         </field>
                     </group>

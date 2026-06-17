@@ -137,26 +137,23 @@ class RigidFsrsConfigGsheetWizard(models.TransientModel):
             if c not in display_cols:
                 display_cols.append(c)
         
-        # Store column headers for view reference
-        self._set_column_headers(display_cols)
-        
         # Clear old lines and create new ones
         self.result_line_ids.unlink()
         
         line_vals = []
-        for rec in filtered:
+        for rec_idx, rec in enumerate(filtered):
             line_data = {}
             for col in display_cols:
                 mapped = self._find_mapped_column(col, col_map)
                 line_data[col] = rec.get(mapped, '')
             
-            vals = {'col01': '', 'col02': '', 'col03': '', 'col04': '', 'col05': '',
-                    'col06': '', 'col07': '', 'col08': '', 'col09': '', 'col10': ''}
-            for i, col in enumerate(display_cols):
-                if i < 10:
-                    vals['col%02d' % (i + 1)] = line_data.get(col, '')
-            
-            line_vals.append((0, 0, vals))
+            for seq, col in enumerate(display_cols):
+                line_vals.append((0, 0, {
+                    'record_index': rec_idx,
+                    'sequence': seq,
+                    'column_name': col,
+                    'value': line_data.get(col, ''),
+                }))
         
         self.result_line_ids = line_vals
         self.show_result = True
@@ -178,11 +175,6 @@ class RigidFsrsConfigGsheetWizard(models.TransientModel):
                 return k
         return col_name
     
-    def _set_column_headers(self, columns):
-        headers = ' | '.join(columns[:10])
-        self.column_headers = headers
-    
-    column_headers = fields.Char(string='Column Headers', readonly=True)
     
     def _extract_sheet_id(self, url):
         match = re.search(r'/d/([a-zA-Z0-9_-]+)', url)
@@ -196,15 +188,15 @@ class RigidFsrsConfigGsheetWizard(models.TransientModel):
 class RigidFsrsConfigGsheetLine(models.TransientModel):
     _name = 'rigid.fsrs.config.gsheet.line'
     _description = 'GSheet Data Line'
+    _order = 'record_index, sequence'
     
     wizard_id = fields.Many2one('rigid.fsrs.config.gsheet.wizard', string='Wizard', ondelete='cascade')
-    col01 = fields.Char(string='Col 01', readonly=True)
-    col02 = fields.Char(string='Col 02', readonly=True)
-    col03 = fields.Char(string='Col 03', readonly=True)
-    col04 = fields.Char(string='Col 04', readonly=True)
-    col05 = fields.Char(string='Col 05', readonly=True)
-    col06 = fields.Char(string='Col 06', readonly=True)
-    col07 = fields.Char(string='Col 07', readonly=True)
-    col08 = fields.Char(string='Col 08', readonly=True)
-    col09 = fields.Char(string='Col 09', readonly=True)
-    col10 = fields.Char(string='Col 10', readonly=True)
+    record_index = fields.Integer(string='Record Index')
+    sequence = fields.Integer(string='Sequence')
+    column_name = fields.Char(string='Column', readonly=True)
+    value = fields.Char(string='Value', readonly=True)
+    display_name = fields.Char(string='Display', compute='_compute_display_name')
+
+    def _compute_display_name(self):
+        for rec in self:
+            rec.display_name = '%s: %s' % (rec.column_name, rec.value) if rec.column_name and rec.value else ''
