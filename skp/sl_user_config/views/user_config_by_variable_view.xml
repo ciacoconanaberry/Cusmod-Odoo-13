@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	<data>
+	
+		<!-- User Config Based on Variable Point of View -->
+		<record id="view_uc_by_variable_tree" model="ir.ui.view">
+            <field name="name">user_config.variable.tree</field>
+            <field name="model">user_config.variable</field>
+            <field name="mode">primary</field>
+        	<field eval="88" name="priority"/>
+			<field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="User Config Based on Variable" create='false' delete='false'>
+                    <field name="name" select="1"/>
+                    <field name="section" select="1"/>
+                    <field name="def_value" select="1"/>
+                    <field name="module" select="1"/>
+                    <field name="active" select="1"/>
+                    <field name="central_only" select="1"/>
+                    <field name="data_type" select="1"/>
+                    <field name="field_attr" select="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_uc_by_variable_form" model="ir.ui.view">
+            <field name="name">user_config.variable.form</field>
+            <field name="model">user_config.variable</field>
+            <field name="mode">primary</field>
+        	<field eval="88" name="priority"/>
+			<field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="User Config Based on Variable" create='false' delete='false'>
+                	<sheet>
+	                	<group col="1">
+	                		<h1>
+			                    <field name="name" nolabel="1" readonly="1"/>
+		                    </h1>
+                            <h3 class="text-muted">
+                                <field name="data_type" nolabel="1" readonly="1" />
+                            </h3>
+	                    </group>
+	                	<group col="2">
+                            <field name="active" readonly="1" />
+		                    <field name="section" readonly="1" />
+		                    <field name="def_value" readonly="1" />
+		                    <field name="module" readonly="1" />
+		                    <field name="central_only" readonly="1" />
+	                    </group>
+                        <group string="Companies"  col="2">
+                            <!-- dummy, will be modified by master variables -->
+		                    <field name="field_attr" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+		<record model="ir.ui.view" id="view_uc_by_variable_search">
+			<field name="name">user_config.variable.search</field>
+			<field name="model">user_config.variable</field>
+			<field name="mode">primary</field>
+        	<field eval="88" name="priority"/>
+			<field name="arch" type="xml">
+				<search string="Search Variable">
+					<!-- <field name="name" filter_domain="[('name','ilike',self)]" />  -->
+					<field name ="name"/>
+				</search>
+			</field>
+		</record>
+        
+        
+        <record id="uc_by_variable_action" model="ir.actions.act_window">
+            <field name="name">User Config by Variable</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">user_config.variable</field>
+            <field name="search_view_id" ref="view_uc_by_variable_search"/>
+            <field eval="{'user_config_mode':True}" name="context"/>
+        	<field name="view_ids" 
+               eval="[(5, 0, 0),
+                      (0, 0, {'view_mode': 'tree', 'view_id': ref('view_uc_by_variable_tree')}),
+                      (0, 0, {'view_mode': 'form', 'view_id': ref('view_uc_by_variable_form')})
+                      ]"/>
+            
+            <field name="view_mode">tree,form</field>
+        </record>
+        
+       <menuitem  id="uc_by_variable_menu" action="uc_by_variable_action"  parent="root_menu"/>
+       
+	</data>
+</odoo>

@@ -1,0 +1,3 @@
+"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
+"access_sl_selection_field_all","sl.selection_field","model_sl_selection_field",,1,0,0,0
+"access_sl_selection_field_group_erp_manager","sl.selection_field","model_sl_selection_field",base.group_erp_manager,1,1,1,1

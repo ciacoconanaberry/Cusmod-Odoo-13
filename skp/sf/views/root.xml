@@ -1,0 +1,6 @@
+<openerp>
+	<data>
+		<menuitem name="Selection Field" id="root_menu" parent="base.menu_administration"
+			sequence="109" />
+	</data>
+</openerp>

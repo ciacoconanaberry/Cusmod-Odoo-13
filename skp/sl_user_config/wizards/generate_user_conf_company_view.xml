@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    	<!-- posting report to kpi daily -->
+        <record id="view_generate_user_conf_company" model="ir.ui.view">
+            <field name="name">Generate User Config</field>
+            <field name="model">generate.user.conf.company</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Generate User Config">
+                    <group col="2" colspan="4">
+	                    <field name="company_id" groups="base.group_multi_company" widget="selection" />
+	                </group>
+                    <footer>
+                        <button class="btn-primary" name="execute" string="Process" type="object"/>
+                        <button class="btn-secondary" special="cancel" string="Discard" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <record id="act_generate_user_conf_company" model="ir.actions.act_window">
+            <field name="name">Generate User Config</field>
+            <field name="res_model">generate.user.conf.company</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="sl_user_config.model_user_config"/>
+        </record>
+
+    </data>
+</odoo>

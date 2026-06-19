@@ -1,0 +1,6 @@
+id,name,section,module,importnotes,keterangan,def_value,data_type,active
+sl_user_config.enforceshipmentrequest,enforceshipmentrequest,demo,sl_user_config,,Kalau dihidupkan maka hanya LO yg tercantel di planning yg bisa di validasi,0,boolean,TRUE
+sl_user_config.check_underload,check_underload,demo,sl_user_config,,Kalau di uncheck maka MT akan dibiarkan Underload (kurang dari kapasitas MT),1,boolean,TRUE
+sl_user_config.uselocketfilter,uselocketfilter,demo,sl_user_config,,,0,boolean,TRUE
+sl_user_config.use_scan_surat_jalan_validation,use_scan_surat_jalan_validation,demo,sl_user_config,,Kalau di uncheck maka shipment akan dibiarkan close tanpa check scan surat jalan.,0,boolean,TRUE
+sl_user_config.rilislo,rilislo,demo,sl_user_config,,Kalau di uncheck LO selalu dapat dipilih. Kalau di checklist maka LO harus dirilis oleh Layanan Jual sebelum dapat dikirim,0,boolean,TRUE

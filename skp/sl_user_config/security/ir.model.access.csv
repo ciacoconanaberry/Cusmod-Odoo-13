@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_user_config_variable_all,user_config.variable,model_user_config_variable,,1,0,0,0
+access_user_config_variable_group_erp_manager,user_config.variable,model_user_config_variable,base.group_erp_manager,1,1,1,1
+access_user_config_all,user_config,model_user_config,,1,0,0,0
+access_user_config_group_erp_manager,user_config,model_user_config,base.group_erp_manager,1,1,1,1

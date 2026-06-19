@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="0">
+
+    <!-- Members of the "related_field_type" domain -->
+    <record id="rf_related_field_type_boolean" model="sl.selection_field">
+      <field name="domain">related_field_type</field>
+      <field name="shortcut">boolean</field>
+      <field name="name">Boolean</field>
+    </record>
+
+    <record id="rf_related_field_type_string" model="sl.selection_field">
+      <field name="domain">related_field_type</field>
+      <field name="shortcut">string</field>
+      <field name="name">String</field>
+    </record>
+
+    <record id="rf_related_field_type_integer" model="sl.selection_field">
+      <field name="domain">related_field_type</field>
+      <field name="shortcut">integer</field>
+      <field name="name">Integer</field>
+    </record>
+
+  </data>
+</odoo>

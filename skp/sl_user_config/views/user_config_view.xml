@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	<data>
+	
+        
+        <record model="ir.ui.view" id="view_user_config_tree">
+			<field name="name">user_config.tree</field>
+			<field name="model">user_config</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="User Configuration">
+					<field name="name" select="1"/>
+					<field name="value" select="1"/>
+					<field name="section" select="1"/>					
+					<field name="module" select="1"/>
+					<!-- <field name="active" select="1"/>  -->
+					<field name="company_id" select="1"/>
+					<!-- <field name="central_only" select="1"/> -->
+					<field name="write_date" select="1"/>
+					<field name="write_uid" select="1"/>
+					<field name="create_date" select="1"/>
+					<field name="create_uid" select="1"/>
+					<field name="keterangan" select="1"/>
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="view_user_config_form">
+			<field name="name">user_config.form</field>
+			<field name="model">user_config</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="User Configuration">
+					<sheet>
+						<group>
+		                    <field name="name"/>
+							<field name="value" readonly="False"/>
+		                    <field name="section"/>                 
+		                    <field name="module"/>
+		                    <!-- <field name="active"/>  -->					
+		                    <field name="company_id"/>
+		                    <!-- <field name="central_only" readonly="company_id != 1"/> -->
+							<newline/>
+							<field name="keterangan"/>
+							<newline/>
+							<field name="importnotes"/>
+							<newline/>
+		                    <field name="write_date"/>
+		                    <field name="write_uid"/>
+		                    <field name="create_date"/>
+		                    <field name="create_uid"/>					
+						</group>
+					</sheet>
+				</form>
+			</field>
+		</record>
+
+
+		<record model="ir.actions.act_window" id="action_user_config_form">
+			<field name="name">User Configuration</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">user_config</field>
+		</record>
+
+		<record model="ir.actions.act_window.view" id="action_user_config_form_view1">
+			<field name="sequence" eval="10" />
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="view_user_config_tree" />
+			<field name="act_window_id" ref="action_user_config_form" />
+		</record>
+
+		<record model="ir.actions.act_window.view" id="action_user_config_form_view2">
+			<field name="sequence" eval="20" />
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="view_user_config_form" />
+			<field name="act_window_id" ref="action_user_config_form" />
+		</record>
+
+     
+        <!-- moved from pn2 -->
+        <menuitem  id="sl_user_config.menu_user_config_form" action="action_user_config_form"  parent="root_menu"/>	
+        
+	</data>
+</odoo>

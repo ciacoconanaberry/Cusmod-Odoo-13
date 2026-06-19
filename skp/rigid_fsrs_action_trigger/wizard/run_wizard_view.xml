@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Wizard Form View -->
+        <record model="ir.ui.view" id="rigid_fsrs_action_trigger_run_wizard_form">
+            <field name="name">rigid.fsrs.action.trigger.run.wizard.form</field>
+            <field name="model">rigid.fsrs.run.wizard</field>
+            <field name="arch" type="xml">
+                 <form>
+                    <group>
+                        <field name="company_id" options="{'no_create': True}"/>    
+                    </group>
+                    <footer>
+                        <button name="action_run" string="Run" type="object" class="btn-primary"/>
+                        <button string="Close" class="btn-secondary" special="cancel"/>
+                    </footer>
+                    <group attrs="{'invisible': [('status_result', '=', False)]}">
+                        <field name="status_result" nolabel="1"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

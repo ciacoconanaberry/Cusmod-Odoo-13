@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	<data>
+	
+        
+        <!-- Master User Config Based -->
+		<record id="view_user_config_master_tree" model="ir.ui.view">
+            <field name="name">user_config.variable.tree</field>
+            <field name="model">user_config.variable</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Master User Config">
+                    <field name="name" />
+                    <field name="data_type" />
+                    <field name="def_value" />
+                    <field name="section" />
+                    <field name="module" />
+                    <field name="active" />
+                    <field name="central_only" />
+                    <field name="field_attr" />
+                </tree>
+            </field>
+        </record>
+         
+        <record id="view_sl_user_config_master_form" model="ir.ui.view">
+            <field name="name">user_config.variable.form</field>
+            <field name="model">user_config.variable</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Master User Config">
+                	<sheet>
+	                	<group col = "4" colspan = "4">
+		                    <field name="name"  colspan = "2"/>
+		                    <field name="active"  colspan = "2"/>
+                            
+		                    <field name="data_type"  colspan = "2"/>                            
+		                    <field name="section"  colspan = "2"/>
+                            
+		                     <label for="def_value"/>
+                            <span>
+                                    <field attrs="{'invisible': [('data_type', '!=', 'char')]}" name="def_value"/>
+                                    <field attrs="{'invisible': [('data_type', '!=', 'integer')], 'required': [('data_type', '=', 'integer')]}" name="def_integer"/>
+                                    <field attrs="{'invisible': [('data_type', '!=', 'float')], 'required': [('data_type', '=', 'float')]}" name="def_float"/>
+                                    <field attrs="{'invisible': [('data_type', '!=', 'boolean')]}" name="def_boolean"/>
+                            </span>
+                            <!-- <field name="def_value"  colspan = "2"/> -->  
+		                    <field name="module"  colspan = "2"/>
+                            
+		                    <field name="keterangan"  colspan = "2"/>                            
+		                    <field name="central_only"  colspan = "2"/>
+		                    <newline/>
+		                    <field name="field_attr"  colspan = "2" widget='text' placeholder="e.g: {'required': True, 'digits':(10,6)}"/>
+		                    <field name="importnotes"  colspan = "2"/>
+		                    
+	                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+		<record model="ir.ui.view" id="view_sl_user_config_master_search">
+			<field name="name">user_config.variable.search</field>
+			<field name="model">user_config.variable</field>
+			<field name="arch" type="xml">
+				<search string="Search Master User Config">
+					<!-- <field name="name" filter_domain="[('name','ilike',self)]" />  --> 
+					<field name="name" />
+                    <field name="section" />
+                    <field name="active" />
+                    <field name="def_value"/>
+                    <field name="module" />
+                    <field name="central_only"/>
+                    <field name="data_type"/>
+                    <field name="field_attr"/>
+				</search>
+			</field>
+		</record>
+        
+        
+        <record id="user_config_variable_action" model="ir.actions.act_window">
+            <field name="name">Master Variable</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">user_config.variable</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        
+        <menuitem  id="user_config_variable_menu" action="user_config_variable_action"  parent="root_menu"/>   
+	</data>
+</odoo>

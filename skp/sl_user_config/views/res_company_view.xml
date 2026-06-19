@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	<data>
+	
+		<!-- User Config Based on Company Point of View -->
+		<record id="view_sl_user_config_company_tree" model="ir.ui.view">
+            <field name="name">res.company.tree</field>
+            <field name="model">res.company</field>
+            <field name="mode">primary</field>
+        	<field eval="88" name="priority"/>
+			<field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="User Config Based on Company" create='false' delete='false'>
+                    <field name="name" select="1" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_sl_user_config_company_form" model="ir.ui.view">
+            <field name="name">res.company.form</field>
+            <field name="model">res.company</field>
+            <field name="mode">primary</field>
+        	<field eval="88" name="priority"/>
+			<field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="User Config Based on Company" create='false' delete='false'>
+                	<sheet>
+	                	<group colspan="4">
+	                		<h1>
+			                    <field name="name" nolabel="1" select="1" readonly="1"/>
+		                    </h1>
+	                    </group>
+                        <!-- dummy, will be modified by master variables -->
+                        <field name="child_ids" />
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+		<record model="ir.ui.view" id="view_sl_user_config_company_search">
+			<field name="name">res.company.search</field>
+			<field name="model">res.company</field>
+			<field name="mode">primary</field>
+        	<field eval="88" name="priority"/>
+			<field name="arch" type="xml">
+				<search string="Search Company">
+					<!-- <field name="name" filter_domain="[('name','ilike',self)]" />  -->
+					<field name ="name"/>
+				</search>
+			</field>
+		</record>
+        
+        
+        <record id="user_config_by_company_action" model="ir.actions.act_window">
+            <field name="name">User Config by Company</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.company</field>
+            <field name="search_view_id" ref="view_sl_user_config_company_search"/>
+            <field eval="{'user_config_mode':True}" name="context"/>
+        	<field name="view_ids" 
+               eval="[(5, 0, 0),
+                      (0, 0, {'view_mode': 'tree', 'view_id': ref('view_sl_user_config_company_tree')}),
+                      (0, 0, {'view_mode': 'form', 'view_id': ref('view_sl_user_config_company_form')})
+                      ]"/>
+            
+            <field name="view_mode">tree,form</field>
+        </record>
+        
+       <menuitem  id="user_config_by_company_menu" action="user_config_by_company_action"  parent="root_menu"/>
+       
+	</data>
+</odoo>

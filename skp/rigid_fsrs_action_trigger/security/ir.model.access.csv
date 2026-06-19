@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rigid_fsrs_action_trigger,rigid.fsrs.action.trigger,model_rigid_fsrs_action_trigger,base.group_user,1,1,1,1
+access_rigid_fsrs_run_wizard,rigid.fsrs.run.wizard,model_rigid_fsrs_run_wizard,base.group_user,1,1,1,1

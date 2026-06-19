@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	<data>
+	
+        
+        <menuitem name="User Config" id="root_menu" parent="base.menu_administration" sequence="108"/>
+     
+        
+	</data>
+</odoo>

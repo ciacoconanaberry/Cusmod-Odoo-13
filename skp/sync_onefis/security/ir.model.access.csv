@@ -1,2 +1,2 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_sync_onefis_sync_onefis,sync_onefis.sync_onefis,model_sync_onefis_sync_onefis,base.group_user,1,1,1,1
+access_sync_onefis_wizard,sync.onefis.wizard,model_sync_onefis_wizard,base.group_user,1,1,1,1

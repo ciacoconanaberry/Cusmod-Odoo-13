@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="0">
+
+    <!-- Define the domain group "related_field_type" -->
+    <record id="rf_related_field_type_domain" model="sl.selection_field">
+      <field name="domain">domain</field>
+      <field name="shortcut">related_field_type</field>
+      <field name="name">Related Field Type</field>
+    </record>
+
+  </data>
+</odoo>

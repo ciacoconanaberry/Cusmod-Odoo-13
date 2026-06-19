@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="user_config_per_company_view" model="ir.ui.view">
+            <field name="name">user_config by company form</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="view_sl_user_config_company_form"/>
+            <field name="arch" type="xml">
+                <field name="child_ids" position="after"/>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,66 @@
+<odoo>
+  <data>
+
+    <!-- List View -->
+    <record model="ir.ui.view" id="rigid_fsrs_action_trigger_tree">
+      <field name="name">rigid.fsrs.action.trigger.tree</field>
+      <field name="model">rigid.fsrs.action.trigger</field>
+      <field name="arch" type="xml">
+        <tree string="Action Trigger">
+          <field name="name"/>
+          <field name="company_id"/>
+          <field name="config_id"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- Form View -->
+    <record model="ir.ui.view" id="rigid_fsrs_action_trigger_form">
+      <field name="name">rigid.fsrs.action.trigger.form</field>
+      <field name="model">rigid.fsrs.action.trigger</field>
+      <field name="arch" type="xml">
+        <form string="Action Trigger">
+          <sheet>
+            <group>
+              <group>
+                <field name="name"/>
+                <field name="company_id"/>
+              </group>
+              <group>
+                <field name="config_id"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Relation Context">
+                <group>
+                  <group>
+                    <field name="related_model"/>
+                    <field name="related_field"/>
+                    <field name="related_field_type"/>
+                  </group>
+                  <group>
+                    <field name="trigger_function"/>
+                    <field name="params"/>
+                    <field name="status_result"/>
+                  </group>
+                </group>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!-- Action Window -->
+    <record model="ir.actions.act_window" id="rigid_fsrs_action_trigger_action">
+      <field name="name">Action Trigger</field>
+      <field name="res_model">rigid.fsrs.action.trigger</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem name="Action Trigger" id="rigid_fsrs_action_trigger_menu"
+              action="rigid_fsrs_action_trigger_action"/>
+
+  </data>
+</odoo>

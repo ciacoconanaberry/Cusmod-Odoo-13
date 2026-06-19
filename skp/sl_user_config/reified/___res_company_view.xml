@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	<data>
+	
+        
+        <!-- Master User Config Based -->
+		<record id="view_user_config_master_tree" model="ir.ui.view">
+            <field name="name">user_config_master.tree</field>
+            <field name="model">user_config_master</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Master User Config">
+                    <field name="name" select="1"/>
+                    <field name="section" select="1"/>
+                    <field name="def_value" select="1"/>
+                    <field name="module" select="1"/>
+                    <field name="active" select="1"/>
+                    <field name="central_only" select="1"/>
+                    <field name="data_type" select="1"/>
+                    <field name="field_attr" select="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_sl_user_config_master_form" model="ir.ui.view">
+            <field name="name">user_config_master.form</field>
+            <field name="model">user_config_master</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Master User Config">
+                	<sheet>
+	                	<group col = "4" colspan = "4">
+		                    <field name="name" select="1" colspan = "2"/>
+		                    <field name="active" select="1" colspan = "2"/>
+		                    <field name="section" select="1" colspan = "2"/>
+		                    <field name="def_value" select="1" colspan = "2"/>
+		                    <field name="module" select="1" colspan = "2"/>
+		                    <field name="central_only" select="1" colspan = "2"/>
+		                    <field name="data_type" select="1" colspan = "2"/>
+		                    <field name="field_attr" select="1" colspan = "2" widget='text' placeholder="e.g: {'required': True, 'digits':(10,6)}"/>
+		                    <newline/>
+		                    <field name="keterangan" select="1" colspan = "2"/>
+		                    <field name="importnotes" select="1" colspan = "2"/>
+		                    
+	                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+		<record model="ir.ui.view" id="view_sl_user_config_master_search">
+			<field name="name">user_config_master.search</field>
+			<field name="model">user_config_master</field>
+			<field name="arch" type="xml">
+				<search string="Search Master User Config">
+					<!-- <field name="name" filter_domain="[('name','ilike',self)]" />  -->
+					<field name="name" />
+                    <field name="section" />
+                    <field name="active" />
+                    <field name="def_value"/>
+                    <field name="module" />
+                    <field name="central_only"/>
+                    <field name="data_type"/>
+                    <field name="field_attr"/>
+				</search>
+			</field>
+		</record>
+        
+        
+        <record id="action_sl_user_config_master" model="ir.actions.act_window">
+            <field name="name">Master User Config</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">user_config_master</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        
+        
+        
+        
+        
+        <!-- User Config Based on Variable Point of View -->
+		<record id="view_user_config_variable_tree" model="ir.ui.view">
+            <field name="name">user_config_variable.tree</field>
+            <field name="model">user_config_variable</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="User Config Based on Variable">
+                    <field name="name" select="1" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_sl_user_config_variable_form" model="ir.ui.view">
+            <field name="name">user_config_variable.form</field>
+            <field name="model">user_config_variable</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="User Config Based on Variable">
+                	<sheet>
+	                	<group>
+		                    <field name="name" select="1" />
+	                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+		<record model="ir.ui.view" id="view_sl_user_config_variable_search">
+			<field name="name">user_config_variable.search</field>
+			<field name="model">user_config_variable</field>
+			<field name="arch" type="xml">
+				<search string="Search Variable">
+					<!-- <field name="name" filter_domain="[('name','ilike',self)]" />  -->
+					<field name ="name"/>
+				</search>
+			</field>
+		</record>
+        
+        
+        <record id="action_sl_user_config_variable" model="ir.actions.act_window">
+            <field name="name">User Config based on Variable</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">user_config_variable</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+	</data>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Server Action: Run Action Trigger from tree view -->
+        <record id="action_run_action_trigger" model="ir.actions.server">
+            <field name="name">Run</field>
+            <field name="model_id" ref="model_rigid_fsrs_action_trigger"/>
+            <field name="binding_model_id" ref="model_rigid_fsrs_action_trigger"/>
+            <field name="state">code</field>
+            <field name="code">
+if records:
+    action = records.action_run_multi()
+</field>
+        </record>
+    </data>
+</odoo>

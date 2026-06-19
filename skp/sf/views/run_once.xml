@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Reconstruct Reified Field XML -->
+		<function model="user_config.variable" name="_update_reified_xml" />
+
+	</data>
+</openerp>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	<data>
+	
+		<!-- User Config Based on Variable Point of View -->
+		<record id="user_config_per_variable_view" model="ir.ui.view">
+            <field name="name">user_config by variable form</field>
+            <field name="model">user_config.variable</field>
+            <field name="inherit_id" ref="view_uc_by_variable_form"/>
+            <field name="arch" type="xml">
+                <!-- dummy, will be modified by master variables -->
+                <field name="field_attr" position="after"/>
+            </field>
+        </record>
+        
+	</data>
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Wizard Form View -->
+        <record model="ir.ui.view" id="sync_onefis_wizard_form">
+            <field name="name">sync.onefis.wizard.form</field>
+            <field name="model">sync.onefis.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Sync Onefis">
+                    <group>
+                        <group string="Sync Configuration">
+                            <field name="company_id" options="{'no_create': True}"/>
+                            <field name="sync_type" widget="radio"/>
+                            <field name="no_id_card"
+                                   attrs="{'required': [('sync_type', '=', 'amt')],
+                                           'invisible': [('sync_type', '!=', 'amt')]}"
+                                   placeholder="Enter ID Card number"/>
+                            <field name="nopol"
+                                   attrs="{'required': [('sync_type', '=', 'mt')],
+                                           'invisible': [('sync_type', '!=', 'mt')]}"
+                                   placeholder="Enter vehicle plate number"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_sync" string="Sync Data" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action to open the wizard -->
+        <record model="ir.actions.act_window" id="action_sync_onefis_wizard">
+            <field name="name">Sync Onefis</field>
+            <field name="res_model">sync.onefis.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="base.model_res_company"/>
+            <field name="binding_view_types">form</field>
+        </record>
+
+        <!-- Menu item -->
+        <menuitem name="Sync Onefis"
+                  id="menu_sync_onefis"
+                  action="action_sync_onefis_wizard"
+                  sequence="10"/>
+
+    </data>
+</odoo>
